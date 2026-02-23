@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Happy Birthday 🌻</title>
+
+    <!-- 🌸 FONTS -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        text-align: center;
+        overflow-x: hidden;
+        color: white;
+        font-family: "Playfair Display", serif;
+        background: linear-gradient(135deg, #fff7cc, #ffe4f1, #e8ddff);
+        position: relative;
+      }
+
+      /* 🌻 BACKGROUND SUNFLOWER */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: url("sunflower.png") center/cover no-repeat;
+        opacity: 0.25;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* 🌻 BIG LEFT SIDE SUNFLOWER (HIDDEN INITIALLY) */
+      .left-sunflower {
+        position: fixed;
+        left: -40px;
+        bottom: -10px;
+        width: 360px;
+        height: 360px;
+        background: url("sunflower_side.png") no-repeat center / contain;
+        opacity: 0.35;
+        pointer-events: none;
+        z-index: 0;
+        display: none;
+      }
+
+      /* 🌻 BLOOM INTRO */
+      .bloomScreen {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(135deg, #fff7cc, #ffe4f1, #e8ddff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        z-index: 9999;
+      }
+
+      #flower {
+        font-size: 120px;
+        cursor: pointer;
+        transition: 1s ease;
+      }
+
+      .bloom {
+        transform: scale(1.6) rotate(10deg);
+        filter: drop-shadow(0 0 35px rgba(255, 200, 0, 0.9));
+      }
+
+      .tapText {
+        margin-top: 20px;
+        font-size: 20px;
+        color: #7a5426;
+      }
+
+      #birthdayIntro {
+        margin-top: 40px;
+        font-family: "Sacramento", cursive;
+        font-size: 5rem;
+        color: #5a3e1b;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: 1.5s ease;
+      }
+
+      .showText {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+      }
+
+      /* 🔐 QUIZ SCREEN */
+      .start {
+        height: 100vh;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .start h2 {
+        font-size: 2.3rem;
+        max-width: 650px;
+      }
+
+      input {
+        padding: 14px 20px;
+        font-size: 18px;
+        border-radius: 30px;
+        border: none;
+        margin-top: 25px;
+        text-align: center;
+        width: 260px;
+      }
+
+      button {
+        padding: 16px 40px;
+        font-size: 22px;
+        border: none;
+        border-radius: 50px;
+        background: #ffb300;
+        color: white;
+        cursor: pointer;
+        margin-top: 20px;
+      }
+
+      #wrong {
+        margin-top: 15px;
+        color: #8a4b00;
+        display: none;
+        font-size: 1.2rem;
+      }
+
+      /* 🎂 MAIN PAGE */
+      .page {
+        display: none;
+        animation: fadeIn 2s ease;
+        max-width: 900px;
+        margin: auto;
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(8px);
+        border-radius: 30px;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h1 {
+        font-family: "Great Vibes", cursive;
+        font-size: 4.2rem;
+        color: #5a3e1b;
+      }
+
+      .subtitle {
+        font-size: 1.5rem;
+        color: #7a5426;
+        letter-spacing: 2px;
+      }
+
+      .message {
+        font-size: 1.8rem;
+        max-width: 700px;
+        margin: 20px auto;
+        line-height: 1.7;
+        color: #6b4a22;
+      }
+
+      .photos img {
+        width: 230px;
+        margin: 12px;
+        border-radius: 25px;
+      }
+
+      .flower {
+        position: fixed;
+        font-size: 34px;
+        animation: float 22s linear infinite;
+        pointer-events: none;
+        z-index: 9999;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0);
+        }
+        100% {
+          transform: translateY(-120vh);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- 🌻 LEFT SIDE SUNFLOWER -->
+    <div class="left-sunflower" id="leftSunflower"></div>
+
+    <!-- 🌻 BLOOM INTRO -->
+    <div class="bloomScreen" id="bloomScreen">
+      <div id="flower" onclick="bloom()">🌻</div>
+      <div class="tapText">Tap the sunflower 🌻</div>
+      <div id="birthdayIntro">Happy Birthday</div>
+    </div>
+
+    <!-- 🔐 QUIZ SCREEN -->
+    <div class="start" id="start">
+      <h2>🌻 Who makes your darkest days feel like sunshine? ☀️</h2>
+      <input id="answer" type="text" placeholder="Type the name 💛" />
+      <button onclick="checkAnswer()">Unlock 🌻</button>
+      <p id="wrong"></p>
+    </div>
+
+    <!-- 🎂 MAIN PAGE -->
+    <div class="page" id="main">
+      <h1>Happy Birthday!!</h1>
+      <div class="subtitle">my sunflower 🌻</div>
+      <div class="message">
+        If I had to choose one person to keep from this world, it would always
+        be you !! Happy Birthday to my home in human form!! 🤍
+      </div>
+
+      <div class="photos">
+        <img src="photo1.jpg" />
+        <img src="photo2.jpg" />
+        <img src="photo3.jpg" />
+      </div>
+
+      <audio id="music" loop>
+        <source src="birthday.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <script>
+      function bloom() {
+        const flower = document.getElementById("flower");
+        const text = document.getElementById("birthdayIntro");
+
+        flower.classList.add("bloom");
+        setTimeout(() => text.classList.add("showText"), 700);
+
+        setTimeout(() => {
+          document.getElementById("bloomScreen").style.display = "none";
+          document.getElementById("start").style.display = "flex";
+
+          // 🌻 SHOW LEFT SUNFLOWER FROM QUIZ SCREEN
+          document.getElementById("leftSunflower").style.display = "block";
+        }, 3000);
+      }
+
+      const wrongLines = [
+        "Not quite 😏 Try again…",
+        "You KNOW this one 💛",
+        "Nope 🌻 Think from your heart",
+        "Hint: it's someone amazing 😌",
+        "Come on… don't break my heart 💔",
+      ];
+
+      function checkAnswer() {
+        const ans = document.getElementById("answer").value.toLowerCase();
+
+        if (ans === "om") {
+          document.getElementById("start").style.display = "none";
+          document.getElementById("main").style.display = "block";
+
+          const music = document.getElementById("music");
+          music.play().catch(() => {});
+
+          for (let i = 0; i < 20; i++) {
+            let flower = document.createElement("div");
+            flower.className = "flower";
+            flower.innerHTML = "🌻";
+            flower.style.left = Math.random() * 100 + "vw";
+            flower.style.top = Math.random() * 100 + "vh";
+            flower.style.fontSize = 28 + Math.random() * 22 + "px";
+            flower.style.animationDuration = 18 + Math.random() * 12 + "s";
+            document.body.appendChild(flower);
+          }
+        } else {
+          const text =
+            wrongLines[Math.floor(Math.random() * wrongLines.length)];
+          const wrong = document.getElementById("wrong");
+          wrong.innerText = text;
+          wrong.style.display = "block";
+        }
+      }
+    </script>
+  </body>
+</html>
